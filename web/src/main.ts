@@ -39,6 +39,7 @@ function ask(req: Ask): Promise<Response> {
 const state = {
   params: { ...DEFAULTS } as Required<CaseParamsInput>,
   panelHp: 6,
+  panelThickness: 2.0,
   explode: 0,
   show: { case: true, caps: true, panel: true },
   stats: null as Stats | null,
@@ -65,6 +66,7 @@ function showValues(): void {
   $("top-size-v").textContent = lipSize("top").toFixed(1);
   $("bottom-size-v").textContent = lipSize("bottom").toFixed(1);
   $("php-v").textContent = String(state.panelHp);
+  $("pt-v").textContent = String(p.panelThickness);
   $("clr-v").textContent = p.tabClearance.toFixed(2);
   $("explode-v").textContent = state.explode.toFixed(2);
   $<HTMLInputElement>("top-size").disabled = p.topLips === "sharp";
@@ -183,7 +185,7 @@ async function rebuild(): Promise<void> {
 // ---- controls ------------------------------------------------------------------
 const numeric: [string, keyof Required<CaseParamsInput> | "panelHp", boolean][] = [
   ["hp", "hpCount", false], ["front", "frontHeight", false], ["rear", "rearHeight", false],
-  ["php", "panelHp", false], ["clr", "tabClearance", true],
+  ["php", "panelHp", false], ["pt", "panelThickness", true], ["clr", "tabClearance", true],
 ];
 for (const [id, key, float] of numeric) {
   const el = $<HTMLInputElement>(id);
@@ -285,6 +287,7 @@ function syncControls(): void {
   $<HTMLInputElement>("bottom-size").value = String(lipSize("bottom"));
   $<HTMLSelectElement>("left-end").value = p.leftWall ? "wall" : "cap";
   $<HTMLInputElement>("php").value = String(state.panelHp);
+  $<HTMLInputElement>("pt").value = String(p.panelThickness);
   $<HTMLInputElement>("clr").value = String(p.tabClearance);
 }
 

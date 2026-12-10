@@ -33,6 +33,7 @@ export interface SavedParameters {
   leftWall: boolean;
   tabClearance: number;
   blankPanelHp: number;
+  blankPanelThickness: number;
 }
 
 export interface SavedConfig {
@@ -57,6 +58,7 @@ const RANGES: Record<string, [number, number]> = {
   lowerChamfer: [0.5, 10],
   tabClearance: [0, 0.6],
   blankPanelHp: [2, 168],
+  blankPanelThickness: [0,3]
 };
 
 const WHOLE = new Set(["hpCount", "blankPanelHp"]);
@@ -82,6 +84,7 @@ export function buildConfig(params: Required<CaseParamsInput>, blankPanelHp: num
       leftWall: params.leftWall,
       tabClearance: params.tabClearance,
       blankPanelHp,
+      blankPanelThickness: params.panelThickness
     },
   };
 }
@@ -167,6 +170,7 @@ export function parseConfig(text: string): LoadedConfig {
     leftWall: readBoolean(p.leftWall, "leftWall", DEFAULTS.leftWall, warnings),
     tabClearance: readNumber(p.tabClearance, "tabClearance", DEFAULTS.tabClearance, warnings),
     blankPanelHp: readNumber(p.blankPanelHp, "blankPanelHp", 6, warnings),
+    blankPanelThickness: readNumber(p.blankPanelThickness, "blankPanelThickness", DEFAULTS.panelThickness, warnings)
   };
   // the blank panel cannot be wider than the case
   if (parameters.blankPanelHp > parameters.hpCount) parameters.blankPanelHp = parameters.hpCount;

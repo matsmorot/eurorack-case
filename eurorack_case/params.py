@@ -27,8 +27,8 @@ class CaseParams:
     lower_round: float = 1.0
     lower_chamfer: float = 1.0      # Lower_Lip_Bevel
     left_wall: bool = False         # True = the "asym" Part Studio: X = 0 closed by an
-                                    # integral wall, one removable cap at the far end.
-                                    # False = the "sym" Part Studio: open both ends, two caps.
+    # integral wall, one removable cap at the far end.
+    # False = the "sym" Part Studio: open both ends, two caps.
 
     # --- shell ----------------------------------------------------------
     panel_height: float = 129.5     # PanelHeight: clear width between the inner walls
@@ -37,24 +37,30 @@ class CaseParams:
     bottom_thickness: float = 4.0   # CaseBottomThickness
 
     # --- rails (T-slot blocks under the panel recess) -------------------
-    rail_depth: float = 7.798472    # drawn with a bare 7.798 in the sketch; the RailBlockDepth
-                                    # variable (8 mm) is never referenced. Matches the STEP.
+    # drawn with a bare 7.798 in the sketch; the RailBlockDepth
+    rail_depth: float = 7.798472
+    # variable (8 mm) is never referenced. Matches the STEP.
     rail_height: float = 10.0       # solved height of the rail block
     rail_inset: float = 3.0         # RailBlockPanelInset: bolt axis from the inner wall
     rail_bolt_width: float = 3.2    # RailBlockBoltWidth
     rail_bolt_depth: float = 8.0    # RailBlockBoltDepth
-    rail_nut_width: float = 5.8     # RailBlockNutWidth: sizes the nut traps in the end cap tab
-    rail_nut_slot_width: float = 5.596945   # the rail's sliding-nut slot is undimensioned in
-                                    # the sketch and solved to this. Matches the STEP.
-    rail_nut_thickness: float = 2.5 # RailBlockNutThickness
-    rail_nut_depth: float = 2.0     # RailBlockNutDepth: nut pocket top below the rail top
+    # RailBlockNutWidth: sizes the nut traps in the end cap tab
+    rail_nut_width: float = 5.8
+    # the rail's sliding-nut slot is undimensioned in
+    rail_nut_slot_width: float = 5.596945
+    # the sketch and solved to this. Matches the STEP.
+    rail_nut_thickness: float = 2.5  # RailBlockNutThickness
+    # RailBlockNutDepth: nut pocket top below the rail top
+    rail_nut_depth: float = 2.0
     nut_clearance: float = 0.1      # pockets are cut RailBlockNutWidth - .1mm
 
     # --- end caps -------------------------------------------------------
-    end_cap_thickness: float = 4.0  # EndCapThickness (= wall thickness in the source)
+    # EndCapThickness (= wall thickness in the source)
+    end_cap_thickness: float = 4.0
     end_cap_tab_thickness: float = 5.0   # EndCapTabThickness
     end_cap_face_chamfer: float = 1.5    # edge break around the outer face
-    tab_clearance: float = 0.0      # shrink the tab for a printable fit (0 in the source)
+    # shrink the tab for a printable fit (0 in the source)
+    tab_clearance: float = 0.0
 
     # --- end cap screws (M3, through the shell into the tab) ------------
     bolt_through_diam: float = 3.3      # BoltThrougDiam
@@ -74,7 +80,8 @@ class CaseParams:
             raise ValueError(f"lip style must be one of {LIP_STYLES}")
         if self.hp_count < 2:
             raise ValueError("hp_count must be at least 2")
-        minimum = self.panel_thickness + self.rail_height + self.bottom_thickness + self.end_cap_tab_thickness
+        minimum = self.panel_thickness + self.rail_height + \
+            self.bottom_thickness + self.end_cap_tab_thickness
         for name in ("front_height", "rear_height"):
             if getattr(self, name) < minimum:
                 raise ValueError(
