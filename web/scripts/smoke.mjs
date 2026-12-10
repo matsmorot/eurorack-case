@@ -159,7 +159,7 @@ try {
   const cs = await evaluate("document.getElementById('config-status').textContent");
   console.log("config status:", cs);
   if (!/Loaded/.test(cs)) throw new Error(`config import did not report success: "${cs}"`);
-  console.log("controls now:", await evaluate("[['hp',26],['front',0],['rear',0],['php',0]].map(([i]) => i + '=' + document.getElementById(i).value).join(' ') + ' lips=' + document.getElementById('top-lips').value"));
+  console.log("controls now:", await evaluate("[['hp',26],['front',0],['rear',0],['php',0],['pt',0]].map(([i]) => i + '=' + document.getElementById(i).value).join(' ') + ' lips=' + document.getElementById('top-lips').value"));
 
   // the LOADING overlay is gone once the first model is up
   if (await evaluate("!document.getElementById('loading').hidden")) throw new Error("LOADING overlay still showing after the first build");

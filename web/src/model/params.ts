@@ -87,7 +87,7 @@ export const DEFAULTS: Required<CaseParamsInput> = {
   leftWall: false,
 
   panelHeight: 129.5,
-  panelThickness: 2,
+  panelThickness: 2.0,
   wallThickness: 4,
   bottomThickness: 4,
 

@@ -233,6 +233,8 @@
           <select id="left-end"><option value="cap">Removable cap (sym)</option><option value="wall">Integral wall (asym)</option></select></div>
         <div class="row"><label for="php">Blank panel</label><span class="val"><span id="php-v">6</span><small>HP</small></span>
           <input id="php" type="range" min="2" max="40" step="1" value="6"></div>
+        <div class="row"><label for="pt">Blank panel thickness</label><span class="val"><span id="pt-v">2.0</span><small>mm</small></span>
+          <input id="pt" type="range" min="1.0" max="5.0" step="0.1" value="2.0"></div>
       </div>
       <p class="note" id="live-note">Moving a control switches to a live preview built in the browser. While a slider is dragging, screws show as markers; on release the holes, counterbores and nut traps are cut for real, so what you see and what you save is complete. Lip rounds are drawn as 8-segment arcs. The B-rep geometry for any setting comes from <code>build.py</code>.</p>
       <div class="actions">
@@ -783,11 +785,12 @@
   // ---- controls -------------------------------------------------------------
   const sliders = {
     hp: ['hp_count', 0], front: ['front_height', 0], rear: ['rear_height', 0],
-    'top-size': [null, 1], 'bottom-size': [null, 1], php: ['panelHp', 0],
+    'top-size': [null, 1], 'bottom-size': [null, 1], php: ['panelHp', 0], pt: ['panelThickness', 0]
   };
   function showValues() {
     $('hp-v').textContent = state.hp_count; $('front-v').textContent = state.front_height; $('rear-v').textContent = state.rear_height;
     $('php-v').textContent = state.panelHp;
+    $('pt-v').textContent = p.panelThickness;
     $('top-size-v').textContent = P().topSize.toFixed(1); $('bottom-size-v').textContent = P().bottomSize.toFixed(1);
     $('explode-v').textContent = state.explode.toFixed(2);
     $('top-size').disabled = state.top_lips === 'sharp'; $('bottom-size').disabled = state.bottom_lips === 'sharp';

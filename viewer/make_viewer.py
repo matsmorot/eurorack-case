@@ -21,7 +21,8 @@ HERE = Path(__file__).resolve().parent
 
 def mesh_b64(wp, tol=0.05, ang=0.2):
     verts, tris = wp.val().tessellate(tol, ang)
-    pos = struct.pack(f"<{3 * len(verts)}f", *[c for v in verts for c in (v.x, v.y, v.z)])
+    pos = struct.pack(f"<{3 * len(verts)}f", *
+                      [c for v in verts for c in (v.x, v.y, v.z)])
     idx = struct.pack(f"<{3 * len(tris)}I", *[i for t in tris for i in t])
     return {
         "p": base64.b64encode(pos).decode(),
@@ -45,7 +46,8 @@ def main(p: CaseParams = CaseParams(), panel_hp: int = 6):
         data["meshes"][name]["volume"] = wp.val().Volume()
     html = (HERE / "template.html").read_text()
     html = html.replace("/*__EXACT_DATA__*/null", json.dumps(data))
-    html = html.replace("/*__CSG_JS__*/", (HERE / "vendor" / "csg.js").read_text())
+    html = html.replace(
+        "/*__CSG_JS__*/", (HERE / "vendor" / "csg.js").read_text())
     out = HERE / "dist" / "eurorack-asym-case.html"
     out.parent.mkdir(exist_ok=True)
     out.write_text(html)
